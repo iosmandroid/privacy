@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markit – E-posta doğrulandı</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:520px;margin:0 auto;padding:72px 24px;line-height:1.6;color:#1B1510;background:#F9F7EF;text-align:center}
+.icon{font-size:56px}h1{font-size:26px;margin:12px 0 8px}p{color:#645C56}
+.err{display:none}
+@media (prefers-color-scheme:dark){body{background:#0A0C0A;color:#F4F2EC}p{color:#A7A49C}}
+</style>
+</head>
+<body>
+<div id="ok">
+  <div class="icon">✅</div>
+  <h1>E-posta adresin doğrulandı</h1>
+  <p>Markit uygulamasına dönüp e-posta adresin ve şifrenle giriş yapabilirsin.</p>
+</div>
+<div id="err" class="err">
+  <div class="icon">⚠️</div>
+  <h1>Bağlantı geçersiz</h1>
+  <p>Bu doğrulama bağlantısının süresi dolmuş ya da daha önce kullanılmış olabilir. Uygulamadan tekrar kayıt olmayı veya giriş yapmayı dene.</p>
+</div>
+<script>
+  var q = location.search + location.hash;
+  if (/error=|error_code=/.test(q)) {
+    document.getElementById('ok').style.display = 'none';
+    document.getElementById('err').style.display = 'block';
+  }
+</script>
+</body>
+</html>
